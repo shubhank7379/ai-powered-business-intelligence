@@ -1,0 +1,36 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+**/venv/
+**/.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Large datasets and generated files
+data/raw/
+data/processed/
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+
+
+# Log files
+*.log
+
+# IDE files
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
