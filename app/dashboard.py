@@ -27,27 +27,28 @@ st.set_page_config(
 
 
 @st.cache_data
+
 def load_data():
 
     sales = pd.read_csv(
-        "data/processed/clean_sales.csv",
+        "data/deployment/clean_sales.csv.gz",
         dtype={"Invoice": str},
         parse_dates=["InvoiceDate"],
         low_memory=False
     )
 
     segments = pd.read_csv(
-        "data/processed/customer_segments.csv",
+        "data/deployment/customer_segments.csv",
         index_col="Customer ID"
     )
 
     clusters = pd.read_csv(
-        "data/processed/customer_clusters.csv",
+        "data/deployment/customer_clusters.csv",
         index_col="Customer ID"
     )
 
     retention = pd.read_csv(
-        "data/processed/cohort_retention_matrix.csv",
+        "data/deployment/cohort_retention_matrix.csv",
         index_col="CohortMonth"
     )
 
@@ -61,6 +62,7 @@ def load_data():
 
 
 sales, segments, clusters, retention, analytics_context = load_data()
+
 
 
 # --------------------------------------------------

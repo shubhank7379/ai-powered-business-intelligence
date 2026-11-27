@@ -7,15 +7,26 @@ from dotenv import load_dotenv
 from google import genai
 
 
+
 # --------------------------------------------------
-# 1. LOAD ENVIRONMENT VARIABLES
+# 1. LOAD ENVIRONMENT VARIABLES AND STREAMLIT SECRETS
 # --------------------------------------------------
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
+# Load local .env file
 load_dotenv(PROJECT_ROOT / ".env")
 
+# First, check local environment variables
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+# If unavailable, check Streamlit Cloud Secrets
+if not GEMINI_API_KEY:
+    try:
+        import streamlit as st
+        GEMINI_API_KEY = st.secrets.get("GEMINI_API_KEY")
+    except Exception:
+        GEMINI_API_KEY = None
 
 GEMINI_MODEL = "gemini-3.1-flash-lite"
 
@@ -23,6 +34,7 @@ client = None
 
 if GEMINI_API_KEY:
     client = genai.Client(api_key=GEMINI_API_KEY)
+
 
 
 # --------------------------------------------------
@@ -78,7 +90,8 @@ def get_gemini_response(
     if client is None:
         return (
             "Gemini API key was not found. "
-            "Please check GEMINI_API_KEY in your .env file."
+            "Please configure GEMINI_API_KEY in your .env file "
+             "or Streamlit Cloud Secrets."
         )
 
     # Convert dashboard data into readable JSON
