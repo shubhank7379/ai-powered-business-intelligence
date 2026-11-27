@@ -1420,7 +1420,8 @@ if submitted and user_question.strip():
             st.caption(f"Technical details: {error}")
 
 # Display chat history below the input (latest message first)
-for message in reversed(st.session_state.ai_chat_history):
+# Display chat history in chronological order
+for message in st.session_state.ai_chat_history:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
