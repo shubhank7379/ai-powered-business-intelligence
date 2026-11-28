@@ -1,6 +1,12 @@
+
 # AI-Powered Business Intelligence & Customer Analytics Platform
 
-An end-to-end Business Intelligence platform that combines data analytics, machine learning, interactive dashboards, and Generative AI to transform retail transaction data into actionable business insights.
+🚀 **Live Dashboard:** [View AI Business Intelligence Dashboard](https://ai-powered-business-analytics-dashboard.streamlit.app)
+
+📂 **GitHub Repository:** [View Source Code](https://github.com/shubhank7379/ai-powered-business-intelligence)
+
+An end-to-end Business Intelligence platform featuring interactive dashboards, customer segmentation, machine learning, anomaly detection, and a Gemini-powered AI assistant.
+
 
 ## Project Overview
 
