@@ -1421,9 +1421,27 @@ if submitted and user_question.strip():
 
 # Display chat history below the input (latest message first)
 # Display chat history in chronological order
-for message in st.session_state.ai_chat_history:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
+# Display latest question-answer pair first
+chat_history = st.session_state.ai_chat_history
+
+# Display an unanswered latest question first, if present
+if len(chat_history) % 2 != 0:
+    latest_question = chat_history[-1]
+
+    with st.chat_message(latest_question["role"]):
+        st.markdown(latest_question["content"])
+
+# Display completed conversations in reverse chronological order
+for i in range(len(chat_history) - 2, -1, -2):
+
+    user_message = chat_history[i]
+    assistant_message = chat_history[i + 1]
+
+    with st.chat_message(user_message["role"]):
+        st.markdown(user_message["content"])
+
+    with st.chat_message(assistant_message["role"]):
+        st.markdown(assistant_message["content"])
 
 
 # --------------------------------------------------
