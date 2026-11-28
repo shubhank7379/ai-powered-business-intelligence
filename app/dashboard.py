@@ -1379,6 +1379,11 @@ else:
     """
 
 
+
+# --------------------------------------------------
+# AI ASSISTANT CHAT MANAGEMENT
+# --------------------------------------------------
+
 # Initialize chat history
 if "ai_chat_history" not in st.session_state:
     st.session_state.ai_chat_history = []
@@ -1416,32 +1421,62 @@ if submitted and user_question.strip():
             })
 
         except Exception as error:
-            st.error("Unable to generate an AI response.")
-            st.caption(f"Technical details: {error}")
+            st.session_state.ai_chat_history.append({
+                "role": "assistant",
+                "content": "Unable to generate an AI response."
+            })
+            st.error(f"Technical details: {error}")
 
-# Display chat history below the input (latest message first)
-# Display chat history in chronological order
-# Display latest question-answer pair first
+# --------------------------------------------------
+# CLEAR CHAT OPTION
+# --------------------------------------------------
+
+if st.session_state.ai_chat_history:
+
+    if st.button(
+        "🗑️ Clear Chat",
+        key="clear_ai_chat"
+    ):
+        st.session_state.ai_chat_history = []
+        st.rerun()
+
+# --------------------------------------------------
+# DISPLAY CHAT HISTORY (LATEST FIRST)
+# --------------------------------------------------
+
 chat_history = st.session_state.ai_chat_history
 
-# Display an unanswered latest question first, if present
-if len(chat_history) % 2 != 0:
-    latest_question = chat_history[-1]
+# Get question-answer pairs
+pair_indexes = list(range(0, len(chat_history), 2))
 
-    with st.chat_message(latest_question["role"]):
-        st.markdown(latest_question["content"])
-
-# Display completed conversations in reverse chronological order
-for i in range(len(chat_history) - 2, -1, -2):
+# Display latest conversation first
+for i in reversed(pair_indexes):
 
     user_message = chat_history[i]
-    assistant_message = chat_history[i + 1]
 
-    with st.chat_message(user_message["role"]):
+    assistant_message = (
+        chat_history[i + 1]
+        if i + 1 < len(chat_history)
+        else None
+    )
+
+    # User question
+    with st.chat_message("user"):
         st.markdown(user_message["content"])
 
-    with st.chat_message(assistant_message["role"]):
-        st.markdown(assistant_message["content"])
+    # Assistant response
+    if assistant_message:
+        with st.chat_message("assistant"):
+            st.markdown(assistant_message["content"])
+
+    # Delete individual question-answer pair
+    if st.button(
+        "🗑️ Delete this conversation",
+        key=f"delete_chat_pair_{i}"
+    ):
+        del st.session_state.ai_chat_history[i:i + 2]
+        st.rerun()
+
 
 
 # --------------------------------------------------
